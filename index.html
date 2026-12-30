@@ -22,169 +22,60 @@
       background: linear-gradient(135deg, #faf8ff 0%, #f4f0fa 100%);
       color: var(--text);
     }
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 28px;
-      color: var(--lavender);
-      letter-spacing: -0.5px;
-    }
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 15px;
-    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 24px; }
+    h1 { margin: 0 0 8px; font-size: 28px; color: var(--lavender); letter-spacing: -0.5px; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 15px; }
     .status-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 16px; margin-bottom: 16px;
       box-shadow: 0 4px 16px rgba(124, 92, 191, 0.06);
     }
-    .counter {
-      font-weight: 600;
-      color: var(--lavender);
-    }
-    .hint {
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .counter { font-weight: 600; color: var(--lavender); }
+    .hint { font-size: 13px; color: var(--muted); }
     .table-wrapper {
-      overflow-x: auto;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 8px 24px rgba(124, 92, 191, 0.08);
+      overflow-x: auto; background: #fff; border: 1px solid var(--border);
+      border-radius: 16px; box-shadow: 0 8px 24px rgba(124, 92, 191, 0.08);
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 980px;
-    }
+    table { width: 100%; border-collapse: collapse; min-width: 980px; }
     th, td {
-      padding: 12px 10px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-      text-align: left;
-      font-size: 14px;
+      padding: 12px 10px; border-bottom: 1px solid var(--border);
+      vertical-align: middle; text-align: left; font-size: 14px;
     }
     th {
-      background: var(--lavender-light);
-      color: #4c367d;
-      font-weight: 600;
-      position: sticky;
-      top: 0;
-      z-index: 2;
-      white-space: nowrap;
+      background: var(--lavender-light); color: #4c367d; font-weight: 600;
+      position: sticky; top: 0; z-index: 2; white-space: nowrap;
     }
     tr:last-child td { border-bottom: none; }
     tr.is-booked td { background: var(--booked-bg); }
-    .num {
-      width: 40px;
-      text-align: center;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .photo {
-      width: 84px;
-      text-align: center;
-    }
+    .num { width: 40px; text-align: center; color: var(--muted); font-weight: 600; }
+    .photo { width: 84px; text-align: center; }
     .photo img {
-      width: 72px;
-      height: 72px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #faf8ff;
-      display: block;
-      margin: 0 auto;
+      width: 72px; height: 72px; object-fit: cover; border-radius: 10px;
+      border: 1px solid var(--border); background: #faf8ff; display: block; margin: 0 auto;
     }
     .photo .placeholder {
-      width: 72px;
-      height: 72px;
-      border-radius: 10px;
-      border: 1px dashed var(--border);
-      background: #faf8ff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      margin: 0 auto;
+      width: 72px; height: 72px; border-radius: 10px; border: 1px dashed var(--border);
+      background: #faf8ff; display: flex; align-items: center; justify-content: center;
+      font-size: 28px; margin: 0 auto;
     }
-    .item-title {
-      font-weight: 600;
-      line-height: 1.35;
-    }
-    a {
-      color: var(--lavender);
-      text-decoration: none;
-      font-weight: 500;
-    }
+    .item-title { font-weight: 600; line-height: 1.35; }
+    a { color: var(--lavender); text-decoration: none; font-weight: 500; }
     a:hover { text-decoration: underline; }
-    .stars {
-      white-space: nowrap;
-      color: #e0a800;
-      font-size: 16px;
-      letter-spacing: 1px;
-    }
-    .qty {
-      white-space: nowrap;
-      text-align: center;
-    }
-    .comment-cell {
-      min-width: 190px;
-      cursor: text;
-    }
-    .comment-cell[contenteditable="true"] {
-      outline: none;
-      border-radius: 6px;
-      transition: background 0.15s;
-    }
-    .comment-cell[contenteditable="true"]:focus {
-      background: #faf7ff;
-      box-shadow: 0 0 0 2px rgba(124, 92, 191, 0.25);
-    }
-    .comment-cell:empty::before {
-      content: "Добавить комментарий…";
-      color: #b7aec7;
-      font-style: italic;
-    }
-    .booked-cell {
-      text-align: center;
-      white-space: nowrap;
-    }
+    .stars { white-space: nowrap; color: #e0a800; font-size: 16px; letter-spacing: 1px; }
+    .qty { white-space: nowrap; text-align: center; }
+    .comment-cell { min-width: 190px; cursor: text; }
+    .comment-cell[contenteditable="true"] { outline: none; border-radius: 6px; transition: background 0.15s; }
+    .comment-cell[contenteditable="true"]:focus { background: #faf7ff; box-shadow: 0 0 0 2px rgba(124, 92, 191, 0.25); }
+    .comment-cell:empty::before { content: "Добавить комментарий…"; color: #b7aec7; font-style: italic; }
+    .booked-cell { text-align: center; white-space: nowrap; }
     .booked-cell label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      user-select: none;
-      font-size: 13px;
-      color: var(--muted);
+      display: inline-flex; align-items: center; gap: 6px;
+      cursor: pointer; user-select: none; font-size: 13px; color: var(--muted);
     }
-    .booked-cell input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--lavender);
-      cursor: pointer;
-    }
-    tr.is-booked .booked-cell label {
-      color: #2e7d4f;
-      font-weight: 600;
-    }
+    .booked-cell input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--lavender); cursor: pointer; }
+    tr.is-booked .booked-cell label { color: #2e7d4f; font-weight: 600; }
     @media (max-width: 640px) {
       body { padding: 16px 10px 32px; }
       h1 { font-size: 23px; }
@@ -200,7 +91,7 @@
     </header>
 
     <div class="status-bar">
-      <div class="counter" id="counter">Забронировано: 0 из 14</div>
+      <div class="counter" id="counter">Забронировано: 0 из 12</div>
       <div class="hint">💡 Комментарии можно редактировать прямо на странице</div>
     </div>
 
@@ -218,9 +109,7 @@
             <th>Забронировано</th>
           </tr>
         </thead>
-        <tbody id="wishlist-body">
-          <!-- Строки добавляются скриптом ниже -->
-        </tbody>
+        <tbody id="wishlist-body"></tbody>
       </table>
     </div>
   </div>
@@ -257,13 +146,13 @@
         qty: "1 шт",
         stars: 3,
         comment: "Для красоты, маска Ганнибала Лектора",
-        img: ""
+        img: "https://i.ebayimg.com/images/g/Nx8AAOSwYkBlN1-s/s-l1600.jpg"
       },
       {
         title: "GRACE FACE Набор гидрогелевых масок для лица с пантенолом и коллагеном, 10 шт, тающий эффект",
         link: "https://www.ozon.ru/product/grace-face-nabor-gidrogelevyh-masok-dlya-litsa-s-pantenolom-i-kollagenom-10-sht-tayushchiy-effekt-2923073427/",
         qty: "1 шт",
-        stars: 0,
+        stars: 3,
         comment: "",
         img: ""
       },
@@ -273,31 +162,31 @@
         qty: "1 шт",
         stars: 5,
         comment: "",
-        img: ""
+        img: "https://ir.ozone.ru/s3/multimedia-1-o/8425286808.jpg"
       },
       {
         title: "Вакуумные пакеты для одежды с вешалкой, прозрачные, набор чехлов с клапаном 3 шт, 130×70",
         link: "https://ozon.ru/t/BXyrzLo",
         qty: "1 шт",
-        stars: 0,
+        stars: 3,
         comment: "",
-        img: ""
+        img: "https://avatars.mds.yandex.net/i?id=6ee472c8382b47f3ace0ed153ba2611045962d7b-12855379-images-thumbs&n=13"
       },
       {
         title: "Насос для вакуумных пакетов, вакуумный упаковщик для вещей и одежды",
         link: "https://ozon.ru/t/rhYTo49",
         qty: "1 шт",
-        stars: 0,
+        stars: 3,
         comment: "",
-        img: ""
+        img: "https://avatars.mds.yandex.net/i?id=6ee472c8382b47f3ace0ed153ba2611045962d7b-12855379-images-thumbs&n=13"
       },
       {
         title: "Вакуумные зип-пакеты для одежды, вещей и постельного белья, набор 20 шт, с насосом и клапаном, Laima",
         link: "https://ozon.ru/t/69x2fDR",
         qty: "1 шт",
-        stars: 0,
+        stars: 3,
         comment: "",
-        img: ""
+        img: "https://avatars.mds.yandex.net/i?id=6ee472c8382b47f3ace0ed153ba2611045962d7b-12855379-images-thumbs&n=13"
       },
       {
         title: "Конфеты шоколадные Mieszko «Вишня в ликёре» (Ром), 500 г",
@@ -305,39 +194,23 @@
         qty: "в любом количестве",
         stars: 5,
         comment: "Любой вид, кроме «с водкой».",
-        img: ""
+        img: "https://www.candystor.ru/upload/iblock/e5d/gwstt10jxobsoxbphghioi7pmnuef7og/konfety_vishnya_v_likere_2_5kg_meshko.jpeg"
       },
       {
         title: "Пробковая доска 45×60 см без рамы, толщина 5 мм",
         link: "https://ozon.ru/t/QGpDspg",
         qty: "1 шт",
-        stars: 0,
+        stars: 3,
         comment: "",
-        img: ""
-      },
-      {
-        title: "Колготки Teatro Multifibra, 100 ден",
-        link: "https://ozon.ru/t/WAH4Xl7",
-        qty: "1 шт",
-        stars: 0,
-        comment: "",
-        img: ""
-      },
-      {
-        title: "Колготки ПЕРВОСЛОЙ женские, 100 ден",
-        link: "https://ozon.ru/t/QGpDsfZ",
-        qty: "1 шт",
-        stars: 0,
-        comment: "",
-        img: ""
+        img: "https://avatars.mds.yandex.net/i?id=25d02d371bbf0a35951ff612c7c7315e_l-5318647-images-thumbs&n=33&w=1633&h=1088"
       },
       {
         title: "Смесь орехов с клюквой «Триумф» (кешью, фундук, миндаль, клюква), 20 пакетов по 50 г / 1000 г, ОРЕХОТЕКА",
         link: "https://ozon.ru/t/RQSmvKX",
         qty: "1 шт",
-        stars: 0,
+        stars: 3,
         comment: "",
-        img: ""
+        img: "https://orehoteka.ru/assets/template/images/corporate2/box-1.webp"
       }
     ];
 
@@ -389,7 +262,6 @@
       `;
       tbody.appendChild(tr);
 
-      // Восстановление состояния из localStorage
       const checkbox = tr.querySelector('.booked-checkbox');
       const savedBooked = localStorage.getItem(`wishlist_booked_${i}`) === '1';
       checkbox.checked = savedBooked;
@@ -401,7 +273,6 @@
         updateCounter();
       });
 
-      // Сохранение комментария
       const commentCell = tr.querySelector('.comment-cell');
       const savedComment = localStorage.getItem(`wishlist_comment_${i}`);
       if (savedComment !== null) commentCell.textContent = savedComment;
