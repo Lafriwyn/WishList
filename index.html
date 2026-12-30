@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вишлист «Катя Др»</title>
+  <style>
+    :root {
+      --lavender: #7c5cbf;
+      --lavender-light: #f3effa;
+      --border: #e2d9f3;
+      --text: #2d2438;
+      --muted: #7a7089;
+      --booked-bg: #eef8f1;
+      --booked-border: #b9e0c6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #faf8ff 0%, #f4f0fa 100%);
+      color: var(--text);
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      color: var(--lavender);
+      letter-spacing: -0.5px;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(124, 92, 191, 0.06);
+    }
+    .counter {
+      font-weight: 600;
+      color: var(--lavender);
+    }
+    .hint {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .table-wrapper {
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(124, 92, 191, 0.08);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+    }
+    th, td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      text-align: left;
+      font-size: 14px;
+    }
+    th {
+      background: var(--lavender-light);
+      color: #4c367d;
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.is-booked td { background: var(--booked-bg); }
+    .num {
+      width: 40px;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .photo {
+      width: 84px;
+      text-align: center;
+    }
+    .photo img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #faf8ff;
+      display: block;
+      margin: 0 auto;
+    }
+    .photo .placeholder {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      background: #faf8ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin: 0 auto;
+    }
+    .item-title {
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    a {
+      color: var(--lavender);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    a:hover { text-decoration: underline; }
+    .stars {
+      white-space: nowrap;
+      color: #e0a800;
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+    .qty {
+      white-space: nowrap;
+      text-align: center;
+    }
+    .comment-cell {
+      min-width: 190px;
+      cursor: text;
+    }
+    .comment-cell[contenteditable="true"] {
+      outline: none;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+    .comment-cell[contenteditable="true"]:focus {
+      background: #faf7ff;
+      box-shadow: 0 0 0 2px rgba(124, 92, 191, 0.25);
+    }
+    .comment-cell:empty::before {
+      content: "Добавить комментарий…";
+      color: #b7aec7;
+      font-style: italic;
+    }
+    .booked-cell {
+      text-align: center;
+      white-space: nowrap;
+    }
+    .booked-cell label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .booked-cell input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--lavender);
+      cursor: pointer;
+    }
+    tr.is-booked .booked-cell label {
+      color: #2e7d4f;
+      font-weight: 600;
+    }
+    @media (max-width: 640px) {
+      body { padding: 16px 10px 32px; }
+      h1 { font-size: 23px; }
+      th, td { padding: 10px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎁 Вишлист «Катя Др»</h1>
+      <p class="subtitle">Отмечайте подарки, которые берёте на себя — отметки сохраняются в вашем браузере</p>
+    </header>
+
+    <div class="status-bar">
+      <div class="counter" id="counter">Забронировано: 0 из 14</div>
+      <div class="hint">💡 Комментарии можно редактировать прямо на странице</div>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th class="num">№</th>
+            <th class="photo">Фото</th>
+            <th>Подарок</th>
+            <th>Ссылка</th>
+            <th class="qty">Количество</th>
+            <th>Степень желания</th>
+            <th>Мой комментарий</th>
+            <th>Забронировано</th>
+          </tr>
+        </thead>
+        <tbody id="wishlist-body">
+          <!-- Строки добавляются скриптом ниже -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const wishlist = [
+      {
+        title: "Саженцы лаванды «Манстед» (или узколистная)",
+        link: "https://ozon.ru/t/zywckIp",
+        qty: "от 2 шт",
+        stars: 4,
+        comment: "Лучше уже посаженные в простые горшочки. Весной буду высаживать.",
+        img: "https://milava-opt.ru/wp-content/uploads/2026/04/lavanda-gor.jpg"
+      },
+      {
+        title: "Радиоприемник Ritmix RPR-033, бирюзовый (или радио с блютус-колонкой)",
+        link: "https://www.dns-shop.ru/product/9e09bc0f7157e556/radiopriemnik-ritmix-rpr-033-biruzovyj/",
+        qty: "1 шт",
+        stars: 3,
+        comment: "Можно именно такой или на свой вкус.",
+        img: "https://c.dns-shop.ru/thumb/st1/fit/300/300/a758cc85ce8d74d0767667df0ca02d30/ef11245acf590ee9b2275cb67b3b17eecb5ba94cb9d54a6f3337a5888cd156cf.jpg.webp"
+      },
+      {
+        title: "Натуральный ополаскиватель для полости рта «Укрепляющий»",
+        link: "https://ozon.ru/t/U4oIxKg",
+        qty: "1 шт",
+        stars: 4,
+        comment: "Супер нужная вещь)",
+        img: "https://cdn.lacywear.ru/images/big/pict1/OPR%282%29-SIB.jpg"
+      },
+      {
+        title: "Лед-маска для лица светодиодная, 7 режимов фототерапии",
+        link: "https://ozon.ru/t/rhYTv8y",
+        qty: "1 шт",
+        stars: 3,
+        comment: "Для красоты, маска Ганнибала Лектора",
+        img: ""
+      },
+      {
+        title: "GRACE FACE Набор гидрогелевых масок для лица с пантенолом и коллагеном, 10 шт, тающий эффект",
+        link: "https://www.ozon.ru/product/grace-face-nabor-gidrogelevyh-masok-dlya-litsa-s-pantenolom-i-kollagenom-10-sht-tayushchiy-effekt-2923073427/",
+        qty: "1 шт",
+        stars: 0,
+        comment: "",
+        img: ""
+      },
+      {
+        title: "ZERO POINT Ежедневник недатированный A5, 176 листов",
+        link: "https://ozon.ru/t/ic5uIEN",
+        qty: "1 шт",
+        stars: 5,
+        comment: "",
+        img: ""
+      },
+      {
+        title: "Вакуумные пакеты для одежды с вешалкой, прозрачные, набор чехлов с клапаном 3 шт, 130×70",
+        link: "https://ozon.ru/t/BXyrzLo",
+        qty: "1 шт",
+        stars: 0,
+        comment: "",
+        img: ""
+      },
+      {
+        title: "Насос для вакуумных пакетов, вакуумный упаковщик для вещей и одежды",
+        link: "https://ozon.ru/t/rhYTo49",
+        qty: "1 шт",
+        stars: 0,
+        comment: "",
+        img: ""
+      },
+      {
+        title: "Вакуумные зип-пакеты для одежды, вещей и постельного белья, набор 20 шт, с насосом и клапаном, Laima",
+        link: "https://ozon.ru/t/69x2fDR",
+        qty: "1 шт",
+        stars: 0,
+        comment: "",
+        img: ""
+      },
+      {
+        title: "Конфеты шоколадные Mieszko «Вишня в ликёре» (Ром), 500 г",
+        link: "https://ozon.ru/t/ykfYhsk",
+        qty: "в любом количестве",
+        stars: 5,
+        comment: "Любой вид, кроме «с водкой».",
+        img: ""
+      },
+      {
+        title: "Пробковая доска 45×60 см без рамы, толщина 5 мм",
+        link: "https://ozon.ru/t/QGpDspg",
+        qty: "1 шт",
+        stars: 0,
+        comment: "",
+        img: ""
+      },
+      {
+        title: "Колготки Teatro Multifibra, 100 ден",
+        link: "https://ozon.ru/t/WAH4Xl7",
+        qty: "1 шт",
+        stars: 0,
+        comment: "",
+        img: ""
+      },
+      {
+        title: "Колготки ПЕРВОСЛОЙ женские, 100 ден",
+        link: "https://ozon.ru/t/QGpDsfZ",
+        qty: "1 шт",
+        stars: 0,
+        comment: "",
+        img: ""
+      },
+      {
+        title: "Смесь орехов с клюквой «Триумф» (кешью, фундук, миндаль, клюква), 20 пакетов по 50 г / 1000 г, ОРЕХОТЕКА",
+        link: "https://ozon.ru/t/RQSmvKX",
+        qty: "1 шт",
+        stars: 0,
+        comment: "",
+        img: ""
+      }
+    ];
+
+    const tbody = document.getElementById('wishlist-body');
+    const counterEl = document.getElementById('counter');
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateCounter() {
+      const total = wishlist.length;
+      const checked = document.querySelectorAll('.booked-checkbox:checked').length;
+      counterEl.textContent = `Забронировано: ${checked} из ${total}`;
+    }
+
+    wishlist.forEach((item, index) => {
+      const i = index + 1;
+      const tr = document.createElement('tr');
+      tr.dataset.index = i;
+
+      const starsHtml = item.stars > 0
+        ? `<span class="stars" title="${item.stars} из 5">${'★'.repeat(item.stars)}${'☆'.repeat(5 - item.stars)}</span>`
+        : '—';
+
+      const photoHtml = item.img
+        ? `<img src="${item.img}" alt="${escapeHtml(item.title)}" loading="lazy"
+             onerror="this.parentNode.innerHTML='<div class=\\'placeholder\\'>🖼️</div>'">`
+        : `<div class="placeholder">🎁</div>`;
+
+      tr.innerHTML = `
+        <td class="num">${i}</td>
+        <td class="photo">${photoHtml}</td>
+        <td class="item-title">${escapeHtml(item.title)}</td>
+        <td><a href="${item.link}" target="_blank" rel="noopener noreferrer">Открыть ↗</a></td>
+        <td class="qty">${escapeHtml(item.qty)}</td>
+        <td>${starsHtml}</td>
+        <td class="comment-cell" contenteditable="true" data-idx="${i}" spellcheck="false">${escapeHtml(item.comment)}</td>
+        <td class="booked-cell">
+          <label>
+            <input type="checkbox" class="booked-checkbox" data-idx="${i}">
+            <span>Забронировано</span>
+          </label>
+        </td>
+      `;
+      tbody.appendChild(tr);
+
+      // Восстановление состояния из localStorage
+      const checkbox = tr.querySelector('.booked-checkbox');
+      const savedBooked = localStorage.getItem(`wishlist_booked_${i}`) === '1';
+      checkbox.checked = savedBooked;
+      if (savedBooked) tr.classList.add('is-booked');
+
+      checkbox.addEventListener('change', () => {
+        localStorage.setItem(`wishlist_booked_${i}`, checkbox.checked ? '1' : '0');
+        tr.classList.toggle('is-booked', checkbox.checked);
+        updateCounter();
+      });
+
+      // Сохранение комментария
+      const commentCell = tr.querySelector('.comment-cell');
+      const savedComment = localStorage.getItem(`wishlist_comment_${i}`);
+      if (savedComment !== null) commentCell.textContent = savedComment;
+
+      commentCell.addEventListener('input', () => {
+        localStorage.setItem(`wishlist_comment_${i}`, commentCell.textContent);
+      });
+    });
+
+    updateCounter();
+  </script>
+</body>
+</html>
